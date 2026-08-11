@@ -1,0 +1,27 @@
+market: um
+all_symbols: true
+symbols: []
+contract_status: TRADING
+contract_types: [PERPETUAL]
+quote_assets: [USDT]
+
+start_month: "2025-08"
+end_month: "2026-07"
+
+historical_data:
+  enabled: false
+
+rest_data:
+  enabled: true
+  funding_rate: true
+  open_interest_hist: false
+  global_long_short_account_ratio: false
+  top_long_short_position_ratio: false
+  top_long_short_account_ratio: false
+  taker_long_short_ratio: false
+  period: "1h"
+
+output_dir: "E:/Codex/CryptoSignal/data"
+max_workers: 6
+request_sleep_seconds: 0.05
+overwrite: false

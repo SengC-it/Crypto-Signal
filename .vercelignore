@@ -1,0 +1,15 @@
+.git/
+.github/
+.venv/
+.npm-cache/
+.test-tmp/
+.tmp/
+data/
+tests/
+scripts/
+supabase/
+configs/
+src/
+tmp*/
+*.bak
+*.lock

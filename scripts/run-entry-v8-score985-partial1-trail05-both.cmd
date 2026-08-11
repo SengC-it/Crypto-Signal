@@ -1,0 +1,5 @@
+@echo off
+set "PYTHONPATH=E:\Codex\CryptoSignal\src"
+cd /d "E:\Codex\CryptoSignal"
+"E:\Codex\CryptoSignal\.venv\Scripts\python.exe" -m cryptosignal_core portfolio-backtest --klines-root "E:\Codex\CryptoSignal\data\raw\futures\um\monthly\klines" --mark-root "E:\Codex\CryptoSignal\data\raw\futures\um\monthly\markPriceKlines" --funding-root "E:\Codex\CryptoSignal\data\rest\funding_rate" --symbols-file "E:\Codex\CryptoSignal\data\symbols\symbols_um.csv" --interval 5m --start-period 2025-08 --end-period 2026-07 --config "E:\Codex\CryptoSignal\configs\entry-v8-score985-partial1-trail05-both.toml" --report "E:\Codex\CryptoSignal\data\reports\portfolio-backtest-entry-v8-score985-partial1-trail05-both-threadpool-2025-08-2026-07.json" --workers 2 > "E:\Codex\CryptoSignal\data\reports\portfolio-backtest-entry-v8-score985-partial1-trail05-both-threadpool.stdout.txt" 2> "E:\Codex\CryptoSignal\data\reports\portfolio-backtest-entry-v8-score985-partial1-trail05-both-threadpool.stderr.txt"
+exit /b %errorlevel%

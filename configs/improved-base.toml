@@ -1,0 +1,30 @@
+[risk]
+account_equity = 10000.0
+margin_per_trade = 100.0
+max_leverage = 20.0
+max_positions = 6
+max_trade_loss = 100.0
+daily_loss_limit = 600.0
+reset_timezone = "Asia/Shanghai"
+
+[costs]
+taker_fee_rate = 0.0005
+slippage_rate = 0.0005
+funding_buffer_rate_per_8h = 0.0003
+
+[strategy]
+mode = "filtered_breakout"
+entry_lookback = 3
+trend_fast_period = 20
+trend_slow_period = 50
+confirmation_period = 20
+atr_period = 14
+atr_multiplier = 1.5
+reward_risk = 2.0
+max_hold_bars = 36
+min_score = 70.0
+min_trend_gap_atr = 0.2
+min_volume_ratio = 1.0
+min_body_atr = 0.1
+max_breakout_atr = 1.5
+direction_mode = "both"

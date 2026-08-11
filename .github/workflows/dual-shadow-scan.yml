@@ -1,0 +1,36 @@
+name: Dual Shadow Scan
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crypto-signal-dual-shadow
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      SUPABASE_URL: https://jfvbikivtpfjgfsnggiz.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install scanner
+        run: python -m pip install -e .
+      - name: Advance both Shadow ledgers
+        run: >-
+          python -m cryptosignal_core dual-shadow-scan
+          --immediate-config configs/optimized-v12-immediate-shadow.toml
+          --delayed-config configs/optimized-v13-email-shadow.toml
+          --min-listing-age-days 90
+          --workers 8

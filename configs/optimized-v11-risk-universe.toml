@@ -1,0 +1,42 @@
+[risk]
+account_equity = 10000.0
+margin_per_trade = 100.0
+max_leverage = 20.0
+max_positions = 6
+max_trade_loss = 100.0
+daily_loss_limit = 600.0
+reset_timezone = "Asia/Shanghai"
+dynamic_leverage = true
+min_effective_leverage = 1.0
+liquidation_buffer_ratio = 0.015
+
+[costs]
+taker_fee_rate = 0.0005
+slippage_rate = 0.0005
+funding_buffer_rate_per_8h = 0.0003
+
+[strategy]
+mode = "filtered_breakout"
+signal_interval_minutes = 5
+entry_lookback = 12
+trend_fast_period = 20
+trend_slow_period = 50
+confirmation_period = 20
+atr_period = 14
+atr_multiplier = 2.0
+reward_risk = 2.0
+max_hold_bars = 72
+min_score = 98.5
+min_trend_gap_atr = 0.6
+min_volume_ratio = 1.5
+min_body_atr = 0.1
+max_breakout_atr = 2.0
+direction_mode = "long"
+max_cost_to_price_risk_ratio = 1.0
+partial_take_profit_r = 1.0
+partial_take_profit_fraction = 0.5
+trailing_activation_r = 1.0
+trailing_distance_r = 0.5
+break_even_offset_r = 0.0
+min_quote_volume = 1000000.0
+max_abs_funding_rate = 0.001

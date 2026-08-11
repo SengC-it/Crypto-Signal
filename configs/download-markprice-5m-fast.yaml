@@ -1,0 +1,25 @@
+market: um
+all_symbols: true
+symbols: []
+contract_status: TRADING
+contract_types: [PERPETUAL]
+quote_assets: [USDT]
+
+intervals: [5m]
+start_month: "2025-08"
+end_month: "2026-07"
+
+historical_data:
+  enabled: true
+  frequency: monthly
+  data_types:
+    - markPriceKlines
+  verify_checksum: false
+
+rest_data:
+  enabled: false
+
+output_dir: "E:/Codex/CryptoSignal/data"
+max_workers: 12
+request_sleep_seconds: 0.05
+overwrite: false
