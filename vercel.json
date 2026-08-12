@@ -5,11 +5,5 @@
       "maxDuration": 30,
       "excludeFiles": "{data/**,tests/**,scripts/**,supabase/**,configs/**,src/**,.venv/**,.npm-cache/**}"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/api"
-    }
-  ]
+  }
 }
