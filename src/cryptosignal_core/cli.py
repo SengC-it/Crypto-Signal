@@ -23,6 +23,7 @@ from .data import (
     validate_candles,
 )
 from .funding import FundingSeries
+from .gmail_sender import GmailSmtpSender
 from .live import BinanceFuturesPublicClient
 from .portfolio import (
     PortfolioBacktestEngine,
@@ -646,13 +647,14 @@ def _run_dual_shadow_scan(args) -> int:
     scanner = DualShadowScanner(
         immediate_config=immediate_config,
         delayed_config=delayed_config,
-        immediate_store=SupabaseShadowStateStore.from_env("v12-immediate"),
-        delayed_store=SupabaseShadowStateStore.from_env("v13-email-delay"),
+        immediate_store=SupabaseShadowStateStore.from_env("v14-profit-stable"),
+        delayed_store=SupabaseShadowStateStore.from_env("v14-email-delay-control"),
         client=client,
         symbols=symbols,
         interval=args.interval,
         kline_limit=args.kline_limit,
         workers=args.workers,
+        email_sender=GmailSmtpSender.from_env(),
     )
     print(json.dumps(scanner.scan_once(), ensure_ascii=False, indent=2))
     return 0
@@ -770,15 +772,15 @@ def main() -> int:
 
     dual_parser = subparsers.add_parser(
         "dual-shadow-scan",
-        help="advance v12 immediate and v13 email-delay ledgers from one market snapshot",
+        help="advance v14 email and delayed control ledgers from one market snapshot",
     )
     dual_parser.add_argument(
         "--immediate-config",
-        default="configs/optimized-v12-immediate-shadow.toml",
+        default="configs/optimized-v14-profit-stable.toml",
     )
     dual_parser.add_argument(
         "--delayed-config",
-        default="configs/optimized-v13-email-shadow.toml",
+        default="configs/optimized-v14-email-delay-control.toml",
     )
     dual_parser.add_argument("--interval", default="5m")
     dual_parser.add_argument("--kline-limit", type=int, default=400)

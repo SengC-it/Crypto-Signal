@@ -207,9 +207,13 @@ Supabase 结果表全部使用 `cs_` 前缀，并且运行时同步默认关闭�
 
 ## 云端双 Shadow
 
-- `v12-immediate-shadow`：信号后下一根 5m K 线开盘模拟入场。
-- `v13-email-shadow`：在 v12 基础上额外延迟一根 5m K 线，模拟邮件人工执行。
+- `v14-profit-stable`：信号后下一根 5m K 线开盘模拟入场，并将最低评分提高到 97、最低单根 5m 成交额提高到 500,000U。
+- `v13-email-shadow`：额外延迟一根 5m K 线，继续作为邮件人工执行对照组。
 - 两个账本共享一次 Binance 全市场数据抓取，状态分别持久化到 Supabase `cs_shadow_ledgers`。
 - Vercel Hobby 只承载健康和受保护状态 API；15 分钟调度由 GitHub Actions 执行，避免 Hobby Cron 每日一次的限制。
+
+同一 2025-08 至 2026-07、332 标的回测口径下，v14 组合接受 47 笔，净 PnL `+568.79U`、胜率 `65.96%`、PF `2.088`、最大回撤 `1.07%`、平均期望 `+0.164R`。1.25 倍手续费和滑点压力下净 PnL `+523.28U`、PF `1.972`、最大回撤 `1.10%`。训练、验证、测试三段净 PnL 均为正，但训练样本只有 28 笔，校准等级仍保持 C。Gmail 仅用于向用户发送人工判断提示；项目仍不下真实订单。
+
+Gmail 通知通过 GitHub Actions 中的 `GMAIL_SMTP_USERNAME`、`GMAIL_APP_PASSWORD` 和 `GMAIL_TO` Secrets 启用；`CS_GMAIL_ENABLED=1` 时，v14 信号会发送到指定邮箱供人工判断。App Password 只能存放在 GitHub Secret，不得写入仓库或日志。邮件发送不会调用交易所下单接口，Shadow 模拟持仓和自动复盘仍会继续运行。
 
 生产环境需要在 GitHub Actions Secrets 设置 `SUPABASE_SERVICE_ROLE_KEY`。Vercel 项目需要设置同名服务端环境变量，状态查询使用 `GET /api?view=status` 并通过 `Authorization: Bearer <STATUS_SECRET>` 鉴权。任何密钥都不得使用 `NEXT_PUBLIC_` 前缀或提交到仓库。

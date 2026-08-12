@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 from cryptosignal_core.config import (
     AppConfig,
@@ -9,6 +10,7 @@ from cryptosignal_core.config import (
     RiskConfig,
     StrategyConfig,
 )
+from cryptosignal_core.gmail_sender import GmailSmtpSender
 from cryptosignal_core.live import BinanceFuturesPublicClient, MarkSnapshot, RequestBudget
 from cryptosignal_core.models import Candle, Direction, FundingRate, SignalCandidate
 from cryptosignal_core.risk import risk_check
@@ -63,6 +65,59 @@ def make_mark(price: float = 100.0) -> MarkSnapshot:
 
 
 class ShadowTests(unittest.TestCase):
+    def test_gmail_sender_sends_only_formal_pending_items(self) -> None:
+        class FakeSmtp:
+            messages = []
+
+            def __init__(self, *args, **kwargs):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return None
+
+            def login(self, username, password):
+                self.username = username
+
+            def send_message(self, message):
+                self.messages.append(message)
+
+        config = AppConfig(
+            notifications=NotificationConfig(
+                mode="email",
+                strategy_version="test-email",
+                calibrated_tier="C",
+                min_email_tier="C",
+            )
+        )
+        ledger = ShadowLedger.fresh(config)
+        candle = make_candle(0, high=101, low=99)
+        ledger._queue_email(make_signal(candle), "C", candle.close_time_ms)
+        ledger.email_outbox.append(
+            {"status": "PENDING", "shadow": True, "subject": "shadow"}
+        )
+        sender = GmailSmtpSender(
+            "sender@example.com",
+            "app-password",
+            "recipient@example.com",
+            smtp_factory=FakeSmtp,
+        )
+
+        result = sender.deliver_pending(ledger)
+
+        self.assertEqual(result["sent"], 1)
+        self.assertEqual(ledger.email_outbox[0]["status"], "SENT")
+        self.assertEqual(ledger.email_outbox[1]["status"], "PENDING")
+        self.assertEqual(len(FakeSmtp.messages), 1)
+        self.assertIn("No order has been placed", FakeSmtp.messages[0].get_content())
+
+    def test_gmail_sender_requires_credentials_when_enabled(self) -> None:
+        with patch.dict("os.environ", {"CS_GMAIL_ENABLED": "1"}, clear=True):
+            with self.assertRaises(ValueError):
+                GmailSmtpSender.from_env()
+
     def test_immediate_shadow_enters_at_next_bar_open(self) -> None:
         config = AppConfig(
             costs=CostConfig(

@@ -19,6 +19,10 @@ jobs:
     env:
       SUPABASE_URL: https://jfvbikivtpfjgfsnggiz.supabase.co
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      CS_GMAIL_ENABLED: "1"
+      GMAIL_SMTP_USERNAME: ${{ secrets.GMAIL_SMTP_USERNAME }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      GMAIL_TO: ${{ secrets.GMAIL_TO }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +34,7 @@ jobs:
       - name: Advance both Shadow ledgers
         run: >-
           python -m cryptosignal_core dual-shadow-scan
-          --immediate-config configs/optimized-v12-immediate-shadow.toml
-          --delayed-config configs/optimized-v13-email-shadow.toml
+          --immediate-config configs/optimized-v14-profit-stable.toml
+          --delayed-config configs/optimized-v14-email-delay-control.toml
           --min-listing-age-days 90
           --workers 8

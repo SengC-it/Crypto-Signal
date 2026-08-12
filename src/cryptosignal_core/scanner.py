@@ -348,6 +348,7 @@ class DualShadowScanner:
         interval: str = "5m",
         kline_limit: int = 400,
         workers: int = 8,
+        email_sender=None,
     ):
         if (
             immediate_config.risk != delayed_config.risk
@@ -359,6 +360,7 @@ class DualShadowScanner:
         self.delayed_config = delayed_config
         self.immediate_store = immediate_store
         self.delayed_store = delayed_store
+        self.email_sender = email_sender
         self.scanner = ShadowScanner(
             config=immediate_config,
             store=immediate_store,
@@ -393,8 +395,8 @@ class DualShadowScanner:
         with self.immediate_store.lock(), self.delayed_store.lock():
             timestamp_ms = int(now_ms or self.scanner.client.fetch_server_time())
             ledgers = {
-                "v12_immediate": self.immediate_store.load(self.immediate_config),
-                "v13_email_delay": self.delayed_store.load(self.delayed_config),
+                "immediate": self.immediate_store.load(self.immediate_config),
+                "delayed": self.delayed_store.load(self.delayed_config),
             }
             data_errors: dict[str, str] = {}
             strategy_errors: dict[str, str] = {}
@@ -467,8 +469,8 @@ class DualShadowScanner:
 
             results: dict[str, object] = {}
             stores = {
-                "v12_immediate": self.immediate_store,
-                "v13_email_delay": self.delayed_store,
+                "immediate": self.immediate_store,
+                "delayed": self.delayed_store,
             }
             for name, ledger in ledgers.items():
                 results[name] = ledger.apply_cycle(
@@ -483,6 +485,10 @@ class DualShadowScanner:
                 for source, message in {**data_errors, **strategy_errors}.items():
                     ledger.run_errors.append(
                         {"timestamp_ms": timestamp_ms, "source": source, "message": message}
+                    )
+                if self.email_sender is not None:
+                    results[name]["email_delivery"] = (
+                        self.email_sender.deliver_pending(ledger, stores[name].save)
                     )
                 stores[name].save(ledger)
                 sink = getattr(stores[name], "sink", None)
