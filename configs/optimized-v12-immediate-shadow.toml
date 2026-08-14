@@ -43,6 +43,7 @@ max_abs_funding_rate = 0.002
 
 [notifications]
 mode = "shadow"
+sender_display_name = "Crypto Signal"
 strategy_version = "v12-immediate-shadow"
 calibrated_tier = "B"
 min_email_tier = "A"

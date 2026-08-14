@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07110f" />
+    <meta name="description" content="Crypto Signal 双账本 Shadow 交易监控台" />
+    <title>Crypto Signal · Shadow Console</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Crypto Signal 首页">
+          <span class="brand-mark">CS</span>
+          <span><strong>Crypto Signal</strong><small>Shadow Console</small></span>
+        </a>
+        <div class="status-cluster">
+          <span class="live-dot"></span>
+          <span id="system-status">等待连接</span>
+          <button class="ghost-button" id="refresh-button" type="button">刷新数据</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">USDT PERPETUAL · DUAL SHADOW</p>
+          <h1>把每一个交易判断，<br /><em>变成可复盘的证据。</em></h1>
+          <p class="hero-copy">实时观察 v12 即时执行与 v13 邮件延迟账本。只读监控，不发送邮件，不连接真实下单。</p>
+        </div>
+        <div class="hero-meta">
+          <span>最后同步</span>
+          <strong id="last-sync">—</strong>
+          <small>Asia / Shanghai</small>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="核心指标">
+        <article><span>信号总数</span><strong id="metric-signals">—</strong><small>最近 100 条范围</small></article>
+        <article><span>模拟持仓</span><strong id="metric-open">—</strong><small>当前开放仓位</small></article>
+        <article><span>累计结算</span><strong id="metric-pnl">—</strong><small id="metric-closed">已结算 — 笔</small></article>
+        <article><span>胜率</span><strong id="metric-win-rate">—</strong><small>已结算交易</small></article>
+      </section>
+
+      <nav class="tabs" aria-label="记录类型">
+        <button class="tab active" data-panel="signals" type="button">信号记录 <span id="count-signals">0</span></button>
+        <button class="tab" data-panel="emails" type="button">邮件记录 <span id="count-emails">0</span></button>
+        <button class="tab" data-panel="settlements" type="button">记录结算 <span id="count-trades">0</span></button>
+        <button class="tab" data-panel="reviews" type="button">自动复盘 <span id="count-reviews">0</span></button>
+      </nav>
+
+      <section class="data-panel active" id="panel-signals">
+        <div class="panel-heading"><div><p class="eyebrow">SIGNAL LOG</p><h2>市场机会</h2></div><p>评分、方向、入场区间与生命周期。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>时间 / 标的</th><th>方向</th><th>评分</th><th>参考入场</th><th>止损 / 止盈</th><th>风险</th><th>状态</th></tr></thead><tbody id="signals-body"></tbody></table></div>
+      </section>
+
+      <section class="data-panel" id="panel-emails">
+        <div class="panel-heading"><div><p class="eyebrow">EMAIL OUTBOX</p><h2>邮件记录</h2></div><p>当前仅记录 Shadow 邮件，不执行真实发送。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>创建时间</th><th>主题</th><th>策略</th><th>模式</th><th>尝试</th><th>状态</th></tr></thead><tbody id="emails-body"></tbody></table></div>
+      </section>
+
+      <section class="data-panel" id="panel-settlements">
+        <div class="panel-heading"><div><p class="eyebrow">PAPER SETTLEMENT</p><h2>模拟交易结算</h2></div><p>净利润已包含手续费、滑点与资金费率。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>入场 / 标的</th><th>方向</th><th>入场 → 出场</th><th>结果</th><th>净利润</th><th>R 倍数</th><th>成本</th><th>状态</th></tr></thead><tbody id="trades-body"></tbody></table></div>
+      </section>
+
+      <section class="data-panel" id="panel-reviews">
+        <div class="panel-heading"><div><p class="eyebrow">AUTO REVIEW</p><h2>前向验证复盘</h2></div><p>滚动样本表现与是否继续 Shadow 的系统建议。</p></div>
+        <div class="review-grid" id="reviews-grid"></div>
+      </section>
+
+      <footer><span>Crypto Signal / Research Mode</span><span>不构成投资建议 · 不保证收益</span></footer>
+    </main>
+
+    <dialog id="access-dialog">
+      <form method="dialog" id="access-form">
+        <span class="brand-mark large">CS</span>
+        <p class="eyebrow">PRIVATE MONITOR</p>
+        <h2>连接 Shadow 监控台</h2>
+        <p>输入本项目的状态访问密钥。密钥仅保存在当前浏览器会话。</p>
+        <label for="access-secret">访问密钥</label>
+        <input id="access-secret" type="password" autocomplete="current-password" placeholder="STATUS_SECRET" required />
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="primary-button" type="submit">进入监控台</button>
+      </form>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -224,6 +224,7 @@ class ShadowLedger:
                 "tier": tier,
                 "shadow": not formal,
                 "created_at_ms": now_ms,
+                "sender_display_name": self.config.notifications.sender_display_name,
                 "subject": f"[{label}] {signal.symbol} {signal.direction.value} {signal.score:.1f}",
                 "payload": {
                     "symbol": signal.symbol,

@@ -190,6 +190,7 @@ class ShadowTests(unittest.TestCase):
         self.assertEqual(len(ledger.positions), 0)
         self.assertEqual(len(ledger.email_outbox), 1)
         self.assertTrue(ledger.email_outbox[0]["shadow"])
+        self.assertEqual(ledger.email_outbox[0]["sender_display_name"], "Crypto Signal")
 
         entry = make_candle(2, high=111, low=99, close=110)
         closed = ledger.apply_cycle(

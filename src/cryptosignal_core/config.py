@@ -59,6 +59,7 @@ class StrategyConfig:
 @dataclass(frozen=True)
 class NotificationConfig:
     mode: str = "disabled"
+    sender_display_name: str = "Crypto Signal"
     strategy_version: str = "unversioned"
     calibrated_tier: str = "UNCALIBRATED"
     min_email_tier: str = "A"
